@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write README.md
+/guanzhao-ai:
+  en: 871f0e9e24d25449
+  zh: 26d4e6857cc636fa
+/guanzhao-ai/install-on-windows-x64:
+  en: 18d2f710de190f54
+  zh: 01ed880d7de3805b
+/guanzhao-ai/build-from-source:
+  en: ad154e0f1e008930
+  zh: e2cb40f7197e31da
+/guanzhao-ai/source:
+  en: 09d21c174ecacbc6
+  zh: eedf462bdd739385
+/guanzhao-ai/license-and-policies:
+  en: a0eb559c1367c404
+  zh: 4c11e67aaa2c4a78

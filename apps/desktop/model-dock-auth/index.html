@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none';">
+<title>观照 · 账户</title>
+<link rel="stylesheet" href="./account.css">
+<script src="./account.js" defer></script>
+</head>
+<body>
+<main class="account">
+  <div class="scene" aria-hidden="true">
+    <div class="scene-art"></div>
+    <div class="scene-orbit"></div>
+  </div>
+  <section class="contents" aria-labelledby="title">
+  <div class="brand"><img src="./mark.png" alt="" width="37" height="37">观照</div>
+  <div class="switcher" aria-label="账户操作">
+    <button id="show-login" type="button" aria-pressed="true">登录</button>
+    <button id="show-register" type="button" aria-pressed="false">注册</button>
+  </div>
+  <h1 id="title">登录账户</h1>
+  <form>
+    <label>用户名<input id="username" autocomplete="username" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,31}" required autofocus></label>
+    <label>密码<input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+    <label id="confirmation" hidden>确认密码<input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128"></label>
+    <div id="requirements" hidden>用户名使用 3–32 位字母、数字、下划线或连字符，并以字母或数字开头。密码至少 8 位。</div>
+    <div id="notice" role="status" hidden></div>
+    <button class="primary" id="submit" type="submit">登录</button>
+  </form>
+  </section>
+</main>
+</body>
+</html>

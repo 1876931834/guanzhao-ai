@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Dock 管理面板</title>
+<link rel="stylesheet" href="/admin/panel.css">
+<script src="/admin/panel.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/admin"><span aria-hidden="true">M</span>Model Dock</a><span class="topbar-label">运营控制台</span><button id="logout" hidden>退出登录</button></header>
+<main>
+<div id="notice" role="status" hidden></div>
+<section id="login" class="card login" hidden>
+<h1>管理员登录</h1>
+<form id="login-form"><label>管理密码<input name="password" type="password" autocomplete="current-password" required autofocus></label><button class="primary">登录</button></form>
+</section>
+<div id="dashboard" hidden>
+<nav aria-label="管理面板"><a href="#overview">用量概览</a><a href="#customers">用户与额度</a><a href="#providers">厂商密钥</a><a href="#catalog">模型目录</a></nav>
+<div class="dashboard-content">
+<section id="overview">
+<div class="section-heading"><div><h1>用量概览</h1><p class="hint" id="overview-date"></p></div><button id="refresh-usage" type="button">刷新统计</button></div>
+<div class="stats">
+  <div class="card stat"><span>注册用户</span><strong id="stat-registered">—</strong></div>
+  <div class="card stat"><span>今日前台活跃</span><strong id="stat-active">—</strong></div>
+  <div class="card stat"><span>今日 Token</span><strong id="stat-today">—</strong><small id="stat-unreported"></small></div>
+  <div class="card stat"><span>累计 Token</span><strong id="stat-total">—</strong></div>
+</div>
+<div class="card chart-card">
+  <div class="section-heading"><div><h2>全站 Token 趋势</h2><p class="hint" id="chart-total"></p></div><label class="inline-label">显示范围<select id="chart-range"><option value="7">最近 7 天</option><option value="30" selected>最近 30 天</option><option value="90">最近 90 天</option></select></label></div>
+  <canvas id="token-chart" role="img" aria-label="每日全站 Token 柱状图"></canvas>
+  <p id="chart-detail" class="hint"></p>
+  <details><summary>查看每日用量明细</summary><div class="table chart-table"><table><thead><tr><th>日期</th><th>输入 Token</th><th>输出 Token</th><th>总 Token</th><th>未返回用量</th></tr></thead><tbody id="chart-days"></tbody></table></div></details>
+</div>
+<p class="hint report-note">统计按北京时间划分。启用前的历史用量未回填，厂商未返回用量的请求单独标记。</p>
+<div class="card endpoint"><span>客户端 API 地址</span><code id="endpoint"></code><button type="button" id="copy-endpoint">复制</button></div>
+</section>
+<section id="customers">
+<div class="section-heading"><div><h2>用户与额度</h2><p class="hint">前台使用时长按约 15 秒采样，同一账号的重叠时段只计一次。</p></div></div>
+<div class="card">
+<form id="user-filter" class="form-grid filters">
+<label>用户名或客户 ID<input name="q" maxlength="80" type="search" placeholder="搜索用户"></label>
+<label>用户类型<select name="kind"><option value="registered">已注册</option><option value="all">全部用户</option><option value="invited">邀请接入</option></select></label>
+<label>统计日期<input name="date" type="date"></label>
+<div class="actions"><button type="submit">查询</button></div>
+</form>
+<div class="table users-table"><table><thead><tr><th>用户 / 状态</th><th>前台时长</th><th>当日 Token</th><th>累计 Token</th><th>今日请求与额度（UTC）</th><th>操作</th></tr></thead><tbody id="customer-list"></tbody></table></div>
+<div class="pagination"><span id="page-status"></span><button id="previous-page" type="button">上一页</button><button id="next-page" type="button">下一页</button></div>
+</div>
+<details class="card invite-card"><summary>签发一次性邀请码</summary>
+<form id="invite-form" class="form-grid">
+<label>客户 ID<input name="id" required maxlength="80" placeholder="例如 customer-001"></label>
+<label>每日请求数<input name="dailyLimit" type="number" min="1" max="10000" value="150" required></label>
+<div class="actions"><button class="primary">生成一次性邀请</button></div>
+</form>
+<div id="invite" hidden><label>邀请链接（24 小时有效）<input id="invite-url" readonly></label><button id="copy-invite">复制链接</button></div>
+</details>
+</section>
+<section id="providers">
+<h2>厂商密钥</h2>
+<p class="hint">密钥加密保存在服务器。保存后，已启用的对应模型可立即接收网关请求。</p>
+<div id="provider-list" class="providers"></div>
+</section>
+<section id="catalog">
+<h2>模型目录</h2>
+<div class="card">
+<form id="model-form" class="form-grid">
+<label>网关模型 ID<input name="id" required maxlength="64" pattern="[a-z0-9][a-z0-9._\-]{0,63}" placeholder="例如 gpt-team"></label>
+<label>客户端显示名称<input name="title" required maxlength="80"></label>
+<label>厂商<select name="vendor"><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="anthropic">Anthropic · Claude</option><option value="gemini">Google · Gemini</option></select></label>
+<label>厂商模型 ID<input name="upstream" required maxlength="121" placeholder="填写厂商提供的模型 ID"></label>
+<label>上下文窗口（token）<input name="context" type="number" min="4096" max="262144" value="64000" required></label>
+<label>最大输出（token）<input name="output" type="number" min="256" max="16384" value="4096" required></label>
+<fieldset><legend>客户端可选推理档位</legend><div id="reasoning" class="options"></div></fieldset>
+<div class="actions"><label class="check"><input name="enabled" type="checkbox" checked> 启用模型</label><button type="submit" class="primary">保存模型</button><button type="button" id="reset-model">新建</button></div>
+</form>
+</div>
+<div class="card table"><table><thead><tr><th>模型</th><th>厂商模型 ID</th><th>状态</th><th>操作</th></tr></thead><tbody id="model-list"></tbody></table></div>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>

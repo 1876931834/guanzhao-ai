@@ -1,0 +1,16 @@
+services:
+  gateway:
+    build: .
+    init: true
+    restart: unless-stopped
+    env_file: ../.env.gateway
+    environment:
+      GATEWAY_BIND: 0.0.0.0
+      GATEWAY_PORT: "4400"
+      GATEWAY_DATABASE: /data/gateway.sqlite
+    ports:
+      - "127.0.0.1:4400:4400"
+    volumes:
+      - data:/data
+volumes:
+  data:

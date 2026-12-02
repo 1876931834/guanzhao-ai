@@ -1,0 +1,169 @@
+/* The framework-free boot page cannot depend on theme delivery succeeding. */
+
+.boot {
+  --dsh-boot-label-primary: #0f1115;
+  --dsh-boot-label-secondary: #61666b;
+  --dsh-boot-label-tertiary: #81858c;
+  --dsh-boot-border: rgb(0 0 0 / 10%);
+  --dsh-boot-brand: #0f1115;
+
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--dsw-alias-bg-base, var(--dsh-boot-bg, Canvas));
+}
+
+:global(body[data-ds-dark-theme]) .boot {
+  --dsh-boot-label-primary: #f9fafb;
+  --dsh-boot-label-secondary: #cfd3d6;
+  --dsh-boot-label-tertiary: #adb2b8;
+  --dsh-boot-border: rgb(255 255 255 / 12%);
+  --dsh-boot-brand: #f9fafb;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.wordmark {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dsw-alias-label-primary, var(--dsh-boot-label-primary));
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary, var(--dsh-boot-label-tertiary));
+}
+
+.adPlacement {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 52px));
+  min-height: clamp(76px, 20vh, 126px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 16px;
+  border: 1px dashed color-mix(in srgb, #8198cf 56%, var(--dsh-boot-border));
+  border-radius: 12px;
+  color: var(--dsw-alias-label-secondary, var(--dsh-boot-label-secondary));
+  background: linear-gradient(115deg, rgb(112 139 210 / 16%), rgb(112 176 178 / 10%));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adArt {
+  flex: none;
+  width: 48px;
+  height: 33px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #718fd1, #8cbabd);
+}
+
+.spinner {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  corner-shape: round;
+  border: 2px solid var(--dsw-alias-border-l2, var(--dsh-boot-border));
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: conic-gradient(
+    var(--dsw-alias-brand-primary, var(--dsh-boot-brand)) var(--dsh-boot-arc, 72deg),
+    transparent 0
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 0);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.failed {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.failedTitle {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary, var(--dsh-boot-label-primary));
+}
+
+.failedItem {
+  font-family: var(
+    --ds-font-family-code,
+    'SF Mono',
+    'JetBrains Mono',
+    'Fira Code',
+    Consolas,
+    'Liberation Mono',
+    Menlo,
+    Courier,
+    'PingFang SC',
+    'Microsoft YaHei'
+  );
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary, var(--dsh-boot-label-secondary));
+  white-space: pre-wrap;
+}
+
+:global(html[data-model-dock]) .boot {
+  --dsh-boot-label-primary: #36251a;
+  --dsh-boot-label-secondary: #674f44;
+  --dsh-boot-label-tertiary: #755747;
+  --dsh-boot-border: #ceb197;
+  --dsh-boot-brand: #aa3728;
+  background: radial-gradient(ellipse at 50% 34%, #fffcf5 10%, #f4e4cd 100%);
+}
+
+:global(html[data-model-dock] body[data-ds-dark-theme]) .boot {
+  --dsh-boot-label-primary: #fff0db;
+  --dsh-boot-label-secondary: #dcc1ac;
+  --dsh-boot-label-tertiary: #bfa491;
+  --dsh-boot-border: #775441;
+  --dsh-boot-brand: #e99b78;
+  background: radial-gradient(ellipse at 50% 34%, #36261d, #211a16 80%);
+}
+
+:global(html[data-model-dock]) .wordmark {
+  font: 700 44px/1.2 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  color: var(--dsh-boot-label-primary);
+  letter-spacing: .16em;
+}
+
+:global(html[data-model-dock]) .spinner { width: 27px; height: 27px; }
+:global(html[data-model-dock]) .adPlacement {
+  border: 1px solid var(--dsh-boot-border);
+  background: color-mix(in srgb, var(--dsh-boot-brand) 8%, transparent);
+  color: var(--dsh-boot-label-secondary);
+}
+
+:global(html[data-model-dock]) .adArt {
+  background: repeating-linear-gradient(124deg, transparent 0 5px, var(--dsh-boot-border) 5px 6px),
+    color-mix(in srgb, var(--dsh-boot-brand) 11%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}

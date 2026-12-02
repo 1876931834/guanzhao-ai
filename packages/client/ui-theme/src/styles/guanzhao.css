@@ -1,0 +1,91 @@
+html[data-model-dock] body {
+  --dsw-alias-bg-base: #fffcf5;
+  --dsw-alias-bg-layer-1: #fffcf5;
+  --dsw-alias-bg-layer-2: #fff9ed;
+  --dsw-alias-bg-layer-3: #fff8ea;
+  --dsw-specific-sidebar-fill: #f7eddf;
+  --dsw-specific-sidebar-nav-item-active: #ecd9c7;
+  --dsw-specific-sidebar-nav-item-active-accent: #efd6c1;
+  --dsw-alias-label-primary: #2d221b;
+  --dsw-alias-label-secondary: #674f43;
+  --dsw-alias-label-tertiary: #755d4e;
+  --dsw-alias-border-l2: #dfc7b3;
+  --dsw-alias-border-l3: #eadaca;
+  --dsw-alias-brand-primary: #ac3728;
+  --dsw-alias-state-business-primary: #aa3626;
+  --dsw-focus-ring-color: #a83223;
+  --dsw-alias-border-selected: #b25440;
+  --dsw-alias-card-fill: #fff8ec;
+  --dsw-alias-card-fill-hover: #f9ebdc;
+  --dsw-alias-card-tile-fill: #f6e6d3;
+  --dsw-alias-trajectory-accent: #ae5635;
+  --guanzhao-rule: #bb775450;
+  --guanzhao-wash: #f6e1cf;
+  --guanzhao-sheen: #b35c382c;
+  background-color: var(--dsw-alias-bg-base);
+}
+
+html[data-model-dock] body[data-ds-dark-theme] {
+  --dsw-alias-bg-base: #211a16;
+  --dsw-alias-bg-layer-1: #2a211b;
+  --dsw-alias-bg-layer-2: #30251e;
+  --dsw-alias-bg-layer-3: #392921;
+  --dsw-specific-sidebar-fill: #2a211b;
+  --dsw-specific-sidebar-nav-item-active: #493327;
+  --dsw-specific-sidebar-nav-item-active-accent: #523528;
+  --dsw-alias-label-primary: #fff0db;
+  --dsw-alias-label-secondary: #dcc1ac;
+  --dsw-alias-label-tertiary: #bfa491;
+  --dsw-alias-border-l2: #694d3c;
+  --dsw-alias-border-l3: #49372b;
+  --dsw-alias-brand-primary: #e99b78;
+  --dsw-alias-state-business-primary: #ce7054;
+  --dsw-focus-ring-color: #e9a079;
+  --dsw-alias-border-selected: #d58060;
+  --dsw-alias-card-fill: #2e231c;
+  --dsw-alias-card-fill-hover: #3a2a21;
+  --dsw-alias-card-tile-fill: #412e22;
+  --dsw-alias-trajectory-accent: #dc8a64;
+  --guanzhao-rule: #df93645c;
+  --guanzhao-wash: #492f23;
+  --guanzhao-sheen: #efaa7440;
+}
+
+html[data-model-dock] [data-model-dock-ad]:not([data-model-dock-ad="plugin-loading"]) {
+  border: 1px solid var(--guanzhao-rule);
+  background:
+    radial-gradient(ellipse at 3% 130%, var(--guanzhao-wash), transparent 65%),
+    linear-gradient(125deg, var(--dsw-alias-card-fill), var(--dsw-alias-bg-base));
+}
+
+html[data-model-dock] [data-model-dock-ad]:not([data-model-dock-ad="plugin-loading"]) > span:first-child {
+  border: 1px solid var(--guanzhao-rule);
+  background:
+    repeating-linear-gradient(132deg, transparent 0 5px, var(--guanzhao-rule) 5px 6px),
+    radial-gradient(circle, var(--guanzhao-sheen), var(--guanzhao-wash));
+}
+
+html[data-model-dock] [data-model-dock-ad="app-top"] {
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-model-dock] [data-model-dock-ad="app-top"]::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 16%;
+  background: linear-gradient(110deg, transparent, var(--guanzhao-sheen), transparent);
+  pointer-events: none;
+  animation: guanzhao-sweep 12s ease-in-out infinite;
+  content: "";
+}
+
+@keyframes guanzhao-sweep {
+  0%, 40% { transform: translateX(-100%); opacity: 0; }
+  51% { opacity: .72; }
+  64%, 100% { transform: translateX(690%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-model-dock] [data-model-dock-ad="app-top"]::after { animation: none; opacity: 0; }
+}

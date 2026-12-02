@@ -1,0 +1,45 @@
+name: Guanzhao AI Windows x64 build
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_version:
+        description: Exact Guanzhao AI build version
+        type: string
+        required: true
+  push:
+    tags:
+      - 'guanzhao-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5.0.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.22.3'
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build unsigned installer and verify metadata
+        env:
+          GUANZHAO_BUILD_VERSION: ${{ inputs.build_version }}
+        run: |
+          $version = if ($env:GITHUB_EVENT_NAME -eq 'push') {
+            $env:GITHUB_REF_NAME.Substring('guanzhao-v'.Length)
+          } else {
+            $env:GUANZHAO_BUILD_VERSION
+          }
+          ./scripts/guanzhao-build-windows.ps1 -BuildVersion $version
+          $checksum = "apps/desktop/.desktop-build/targets/win-x64/unsigned-artifacts/Guanzhao-Setup-$version-x64.exe.sha256"
+          Get-Content -LiteralPath $checksum -ErrorAction Stop | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
